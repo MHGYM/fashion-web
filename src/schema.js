@@ -111,6 +111,9 @@ const PATCHES = [
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )`,
   `CREATE INDEX IF NOT EXISTS idx_custom_cart_user ON custom_cart_items(user_id)`,
+
+  // ── Sponsorplatform ──────────────────────────────────────────────────────────
+  ...require('./sponsorSchema'),
 ]
 
 const HOMEPAGE_DEFAULTS = [

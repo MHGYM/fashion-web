@@ -729,3 +729,6 @@ tr:hover td { background: var(--bg2); }
   .cz-swatches { grid-template-columns: repeat(8, 1fr); gap: 6px; }
   .cz-page { padding: 1.5rem 1rem 3rem; }
 }
+
+/* Sponsoring-link alleen tonen waar hij naast het bestaande menu past */
+@media (max-width: 1240px) { .navbar-links .navbar-sponsoring { display: none; } }

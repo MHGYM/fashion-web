@@ -1,0 +1,99 @@
+.sp { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.sp-narrow { max-width: 720px; }
+.sp h1 { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
+.sp h2 { font-size: 1.3rem; font-weight: 900; letter-spacing: -0.01em; margin-bottom: 1rem; }
+.sp h3 { font-size: 1.05rem; font-weight: 800; }
+.sp-muted { color: #666; }
+.sp-empty { text-align: center; color: #767676; padding: 3rem 1rem; }
+.sp-error { color: var(--error); font-size: 0.9rem; margin: 0.5rem 0; }
+.sp-ok { color: var(--success); font-size: 0.9rem; font-weight: 600; margin: 0.5rem 0; }
+.sp-section { margin-top: 3rem; }
+
+.sp-hero { background: #0a0a0a; color: #fff; }
+.sp-hero-inner { max-width: 1100px; margin: 0 auto; padding: 4.5rem 1.5rem; }
+.sp-hero h1 { font-size: clamp(2.1rem, 6.5vw, 4.2rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; max-width: 13ch; }
+.sp-hero p { color: rgba(255,255,255,0.78); font-size: 1.1rem; max-width: 46ch; margin: 1.25rem 0 2rem; }
+.sp-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+.sp-gold { background: #E5B93C; color: #0a0a0a; }
+.sp-gold:hover { background: #f0c850; }
+.sp-hero .btn-outline { color: #fff; border-color: rgba(255,255,255,0.4); }
+.sp-hero .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+
+.sp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.sp-steps { list-style: none; counter-reset: s; display: grid; gap: 0.9rem; }
+.sp-steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; }
+.sp-steps li::before { content: counter(s); font-weight: 900; color: #94700f; }
+
+.sp-tax { background: var(--bg2); border-radius: 12px; padding: 1.75rem; }
+.sp-tax p { max-width: 65ch; }
+
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+.sp-fighter { display: block; }
+.sp-photo { aspect-ratio: 4/5; background: #161616 center 20%/cover; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #E5B93C; font-size: 3rem; font-weight: 900; }
+.sp-fighter h3 { margin-top: 0.75rem; }
+.sp-fighter:hover h3 { text-decoration: underline; }
+.sp-fighter p { font-size: 0.88rem; color: #666; }
+.sp-fighter .sp-from { color: var(--text); font-weight: 700; margin-top: 0.25rem; }
+
+.sp-profile { display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem; align-items: start; }
+.sp-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; font-size: 0.92rem; margin: 1.25rem 0; }
+.sp-facts dt { color: #666; }
+.sp-facts dd { font-weight: 600; overflow-wrap: anywhere; }
+.sp-bio { white-space: pre-line; max-width: 65ch; }
+
+.sp-fight { border-top: 2px solid var(--text); padding: 1.25rem 0 2rem; }
+.sp-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+.sp-row > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.sp-row .sp-price { font-weight: 800; white-space: nowrap; }
+
+.sp-form { display: grid; gap: 1.1rem; }
+.sp-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.sp-field { display: block; min-width: 0; }
+.sp-field small { display: block; color: #666; font-size: 0.8rem; margin-top: 4px; }
+.sp-form .input { font-size: 1rem; }
+.sp-check { display: grid; grid-template-columns: 22px 1fr; gap: 0.6rem; font-size: 0.92rem; cursor: pointer; }
+.sp-check input { width: 20px; height: 20px; margin-top: 1px; accent-color: #111; }
+.sp-upload { display: flex; align-items: center; gap: 1rem; border: 1.5px dashed #bbb; border-radius: 8px; padding: 0.9rem; cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+.sp-upload:focus-within { border-color: #111; }
+.sp-upload img { width: 56px; height: 56px; object-fit: contain; background: #f3f3f3; border-radius: 6px; }
+.sp-upload input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sp-offer { display: grid; grid-template-columns: 22px 1fr 130px; gap: 0.6rem; align-items: center; min-height: 48px; }
+.sp-offer input[type=checkbox] { width: 20px; height: 20px; accent-color: #111; }
+
+.sp-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin: 1.5rem 0 2rem; overflow-x: auto; }
+.sp-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.75rem 1rem; font-weight: 700; color: #666; white-space: nowrap; }
+.sp-tabs button[aria-selected=true] { color: #111; border-color: #E5B93C; }
+
+.sp-status { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 5px; background: #eee; color: #333; white-space: nowrap; }
+.sp-status-accepted, .sp-status-proof, .sp-status-proposed { background: #fdf0c8; color: #6b4e00; }
+.sp-status-paid, .sp-status-approved, .sp-status-paid_out { background: #dcf5e4; color: #11602f; }
+.sp-status-disputed, .sp-status-refund_due { background: #fde3e1; color: #98201a; }
+
+.sp-next { background: #0a0a0a; color: #fff; border-radius: 12px; padding: 1.75rem; margin: 1.5rem 0 2rem; }
+.sp-next h2 { margin-bottom: 0.5rem; }
+.sp-next p { color: rgba(255,255,255,0.8); margin-bottom: 1rem; max-width: 60ch; }
+.sp-next .label, .sp-next small { color: rgba(255,255,255,0.8); }
+.sp-next .sp-form { margin-top: 1rem; }
+.sp-next .sp-error { color: #ff9a92; }
+.sp-next .sp-upload { border-color: #666; }
+.sp-next .btn-outline { color: #fff; border-color: #666; }
+.sp-next .btn-outline:hover { background: #222; border-color: #fff; }
+.sp-next .sp-check input { accent-color: #E5B93C; }
+.sp-next a:not(.btn) { text-decoration: underline; }
+.sp-proof { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.sp-proof img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #f3f3f3; }
+.sp-logo { max-width: 180px; max-height: 120px; object-fit: contain; background: #f3f3f3; border-radius: 8px; padding: 0.75rem; }
+
+
+@media (max-width: 768px) {
+  .sp { padding: 2rem 1.1rem 3rem; }
+  .sp-hero-inner { padding: 3rem 1.1rem; }
+  .sp-two, .sp-profile, .sp-form-row { grid-template-columns: 1fr; }
+  .sp-two { gap: 2.5rem; }
+  .sp-form-row { gap: 1.1rem; }
+  .sp-profile { gap: 1.5rem; }
+  .sp-profile .sp-photo { aspect-ratio: 1; }
+  .sp-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem 0.9rem; }
+  .sp-next { padding: 1.25rem; }
+  .sp-offer { grid-template-columns: 22px 1fr 105px; }
+}

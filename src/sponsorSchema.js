@@ -1,0 +1,101 @@
+/**
+ * Tabellen van het sponsorplatform. Losse lijst zodat de shop-tabellen
+ * onaangeraakt blijven; wordt door schema.js achter PATCHES geplakt.
+ * Alle bedragen staan in hele centen.
+ */
+module.exports = [
+  `CREATE TABLE IF NOT EXISTS sp_fighters (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id      INTEGER NOT NULL UNIQUE REFERENCES users(id),
+    slug         TEXT NOT NULL UNIQUE,
+    name         TEXT NOT NULL,
+    birth_date   TEXT NOT NULL,
+    discipline   TEXT NOT NULL,
+    level        TEXT NOT NULL,
+    weight_class TEXT,
+    record       TEXT,
+    gym          TEXT,
+    city         TEXT,
+    bio          TEXT,
+    photo_url    TEXT,
+    instagram    TEXT,
+    followers    INTEGER DEFAULT 0,
+    iban         TEXT,
+    iban_name    TEXT,
+    active       INTEGER DEFAULT 1,
+    created_at   DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`,
+  `CREATE TABLE IF NOT EXISTS sp_companies (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id        INTEGER NOT NULL UNIQUE REFERENCES users(id),
+    company        TEXT NOT NULL,
+    kvk            TEXT NOT NULL,
+    vat            TEXT,
+    address        TEXT NOT NULL,
+    postal_code    TEXT NOT NULL,
+    city           TEXT NOT NULL,
+    website        TEXT,
+    alerts         INTEGER DEFAULT 0,
+    alerts_sent_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    created_at     DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`,
+  `CREATE TABLE IF NOT EXISTS sp_fights (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    fighter_id INTEGER NOT NULL REFERENCES sp_fighters(id),
+    event_name TEXT NOT NULL,
+    event_date TEXT NOT NULL,
+    city       TEXT,
+    broadcast  TEXT,
+    audience   INTEGER,
+    active     INTEGER DEFAULT 1,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`,
+  `CREATE TABLE IF NOT EXISTS sp_offers (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    fight_id     INTEGER NOT NULL REFERENCES sp_fights(id),
+    placement    TEXT NOT NULL,
+    amount_cents INTEGER NOT NULL,
+    UNIQUE(fight_id, placement)
+  )`,
+  `CREATE TABLE IF NOT EXISTS sp_deals (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    fight_id          INTEGER NOT NULL REFERENCES sp_fights(id),
+    fighter_id        INTEGER NOT NULL REFERENCES sp_fighters(id),
+    sponsor_user_id   INTEGER NOT NULL REFERENCES users(id),
+    placement         TEXT NOT NULL,
+    amount_cents      INTEGER NOT NULL,
+    fee_cents         INTEGER NOT NULL,
+    vat_cents         INTEGER NOT NULL,
+    total_cents       INTEGER NOT NULL,
+    status            TEXT NOT NULL DEFAULT 'proposed',
+    logo_url          TEXT NOT NULL,
+    message           TEXT,
+    snapshot          TEXT NOT NULL,
+    sponsor_agreed_at DATETIME NOT NULL,
+    sponsor_ip        TEXT,
+    fighter_agreed_at DATETIME,
+    fighter_ip        TEXT,
+    payment_id        TEXT,
+    invoice_no        INTEGER UNIQUE,
+    paid_at           DATETIME,
+    proof_files       TEXT,
+    proof_url         TEXT,
+    proof_note        TEXT,
+    proof_at          DATETIME,
+    dispute_reason    TEXT,
+    approved_at       DATETIME,
+    payout_at         DATETIME,
+    refund_reason     TEXT,
+    refund_error      TEXT,
+    refunded_at       DATETIME,
+    reminders         TEXT DEFAULT '',
+    created_at        DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`,
+  // Eén plek op het lichaam/shirt kan per gevecht maar aan één sponsor vergeven zijn
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_sp_deals_spot ON sp_deals(fight_id, placement)
+     WHERE status IN ('accepted','paid','proof','disputed','approved','paid_out')`,
+  `CREATE INDEX IF NOT EXISTS idx_sp_fights_fighter ON sp_fights(fighter_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_sp_deals_sponsor  ON sp_deals(sponsor_user_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_sp_deals_fighter  ON sp_deals(fighter_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_sp_deals_status   ON sp_deals(status)`,
+]

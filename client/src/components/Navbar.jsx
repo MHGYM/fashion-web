@@ -29,6 +29,7 @@ export default function Navbar() {
               echte paginalaad te doen. */}
           <a href="/configurator/">Customise ✨</a>
           <Link to="/scholen">Scholen</Link>
+          <Link to="/sponsoring" className="navbar-sponsoring">Sponsoring</Link>
           <Link to="/shop?gender=men">Heren</Link>
           <Link to="/shop?gender=women">Dames</Link>
           <Link to="/shop?sale=1">Sale 🔥</Link>
@@ -63,12 +64,13 @@ export default function Navbar() {
           {/* Zelfde reden als hierboven: echte paginalaad naar de losse
               statische configurator-pagina, geen SPA-route. */}
           <a href="/configurator/" onClick={() => setMenuOpen(false)}>Customise ✨</a>
-          {[['/scholen', 'Scholen'], ['/shop?gender=men', 'Heren'], ['/shop?gender=women', 'Dames'], ['/shop?sale=1', 'Sale']].map(([to, label]) => (
+          {[['/scholen', 'Scholen'], ['/sponsoring', 'Sponsoring'], ['/shop?gender=men', 'Heren'], ['/shop?gender=women', 'Dames'], ['/shop?sale=1', 'Sale']].map(([to, label]) => (
             <Link key={to} to={to} onClick={() => setMenuOpen(false)}>{label}</Link>
           ))}
           {user ? (
             <>
               <Link to="/account" onClick={() => setMenuOpen(false)}>Mijn account</Link>
+              <Link to="/sponsoring/mijn" onClick={() => setMenuOpen(false)}>Mijn sponsoring</Link>
               <button onClick={() => { logout(); setMenuOpen(false) }} style={{ background:'none', border:'none', textAlign:'left', fontWeight:700, fontSize:'0.85rem', letterSpacing:'0.08em', textTransform:'uppercase', color:'#dc2626', cursor:'pointer' }}>Uitloggen</button>
             </>
           ) : (

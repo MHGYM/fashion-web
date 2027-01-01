@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
 
@@ -48,6 +48,11 @@ export default function AuthPage({ mode }) {
   const { login, register } = useAuth()
   const navigate = useNavigate()
   const isLogin = mode === 'login'
+  // ?next=/pad: na inloggen terug naar waar je was. Alleen paden op deze site.
+  const [params] = useSearchParams()
+  const wanted = params.get('next') || ''
+  const next = /^\/(?![/\\])/.test(wanted) ? wanted : '/'
+  const keep = next === '/' ? '' : `?next=${encodeURIComponent(next)}`
 
   const [form, setForm] = useState({ email:'', password:'', first_name:'', last_name:'', phone:'' })
   const [loading, setLoading] = useState(false)
@@ -60,7 +65,7 @@ export default function AuthPage({ mode }) {
     try {
       if (isLogin) await login(form.email, form.password)
       else await register(form)
-      navigate('/')
+      navigate(next)
     } catch(e) {
       setError(e.response?.data?.error || 'Er is iets misgegaan.')
     }
@@ -115,7 +120,7 @@ export default function AuthPage({ mode }) {
           </button>
         </form>
         <div className="auth-footer">
-          {isLogin ? <>Nog geen account? <Link to="/register">Registreren</Link></> : <>Al een account? <Link to="/login">Inloggen</Link></>}
+          {isLogin ? <>Nog geen account? <Link to={`/register${keep}`}>Registreren</Link></> : <>Al een account? <Link to={`/login${keep}`}>Inloggen</Link></>}
         </div>
       </div>
     </div>

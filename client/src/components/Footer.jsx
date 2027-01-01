@@ -27,6 +27,8 @@ export default function Footer() {
           <ul>
             <li><Link to="/account">Mijn bestellingen</Link></li>
             <li><Link to="/scholen">School aansluiten</Link></li>
+            <li><Link to="/sponsoring">Sponsor een vechter</Link></li>
+            <li><Link to="/sponsoring/mijn?tab=vechter">Aanmelden als vechter</Link></li>
             <li><a href="mailto:info@fightmarketing.nl">Contact</a></li>
           </ul>
         </div>
