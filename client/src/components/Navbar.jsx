@@ -29,7 +29,7 @@ export default function Navbar() {
               echte paginalaad te doen. */}
           <a href="/configurator/">Customise ✨</a>
           <Link to="/scholen">Scholen</Link>
-          <Link to="/sponsoring">Sponsoring</Link>
+          <Link to="/sponsoring" className="navbar-sponsoring">Sponsoring</Link>
           <Link to="/shop?gender=men">Heren</Link>
           <Link to="/shop?gender=women">Dames</Link>
           <Link to="/shop?sale=1">Sale 🔥</Link>

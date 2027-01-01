@@ -81,7 +81,6 @@ img { display: block; max-width: 100%; }
    index.html (.brand-mark) — geen nieuw logo. */
 .navbar-logo-mark { width: 28px; height: auto; flex-shrink: 0; fill: #E5B93C; }
 .navbar-links { display: flex; align-items: center; gap: 2.5rem; }
-@media (max-width: 1240px) { .navbar-links { gap: 1.1rem; } .navbar-links a { white-space: nowrap; } }
 .navbar-links a { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); transition: color 0.2s; }
 .navbar-links a:hover, .navbar-links a.active { color: #fff; }
 .navbar-actions { display: flex; align-items: center; gap: 0.75rem; }
@@ -731,8 +730,5 @@ tr:hover td { background: var(--bg2); }
   .cz-page { padding: 1.5rem 1rem 3rem; }
 }
 
-/* Tablet: het menu past niet naast het logo, dus hamburger */
-@media (max-width: 1000px) {
-  .navbar-links { display: none; }
-  .mobile-menu-btn { display: flex; }
-}
+/* Sponsoring-link alleen tonen waar hij naast het bestaande menu past */
+@media (max-width: 1240px) { .navbar-links .navbar-sponsoring { display: none; } }

@@ -84,10 +84,6 @@
 .sp-proof img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #f3f3f3; }
 .sp-logo { max-width: 180px; max-height: 120px; object-fit: contain; background: #f3f3f3; border-radius: 8px; padding: 0.75rem; }
 
-.sp-home { background: #0a0a0a; color: #fff; }
-.sp-home-inner { max-width: 1400px; margin: 0 auto; padding: 3.5rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
-.sp-home h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 900; text-transform: uppercase; line-height: 1.05; letter-spacing: -0.02em; }
-.sp-home p { color: rgba(255,255,255,0.75); margin-top: 0.75rem; max-width: 48ch; }
 
 @media (max-width: 768px) {
   .sp { padding: 2rem 1.1rem 3rem; }
@@ -100,5 +96,4 @@
   .sp-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem 0.9rem; }
   .sp-next { padding: 1.25rem; }
   .sp-offer { grid-template-columns: 22px 1fr 105px; }
-  .sp-home-inner { padding: 2.5rem 1.25rem; }
 }
