@@ -5,6 +5,7 @@
     "dev": "nodemon src/server.js",
     "start": "node src/migrate.js && node src/server.js",
     "build": "cd client && npm install && npm run build",
+    "test": "node --test test/sponsoring.test.js",
     "migrate": "node src/migrate.js",
     "seed": "node src/seed.js",
     "seed:platform": "node src/seedPlatform.js"

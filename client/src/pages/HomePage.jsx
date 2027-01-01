@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../api'
 import ProductCard from '../components/ProductCard'
+import './sponsoring/sponsoring.css'
 
 // Fallback afbeeldingen per slug als er nog geen admin-foto is ingesteld
 const CAT_FALLBACK = {
@@ -149,6 +150,20 @@ export default function HomePage() {
           </div>
           <span className="customizer-promo-tagline">Design it. Make it yours.</span>
         </a>
+      </section>
+
+      {/* ── Sponsorplatform ──────────────────────── */}
+      <section className="sp-home">
+        <div className="sp-home-inner">
+          <div>
+            <h2>Jouw logo in de ring</h2>
+            <p>Sponsor een vechter op het shirt of met een plaktattoo. Vechters melden zich gratis aan.</p>
+          </div>
+          <div className="sp-actions">
+            <Link to="/sponsoring" className="btn sp-gold">Sponsor een vechter</Link>
+            <Link to="/sponsoring/mijn?tab=vechter" className="btn btn-outline" style={{ color: '#fff' }}>Ik ben vechter</Link>
+          </div>
+        </div>
       </section>
 
       {/* ── Categorieën ──────────────────────────── */}

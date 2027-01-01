@@ -22,6 +22,12 @@ const SchoolDashboardPage = lazy(() => import('./pages/SchoolDashboardPage'))
 const MockPayPage         = lazy(() => import('./pages/MockPayPage'))
 const PaymentReturnPage   = lazy(() => import('./pages/PaymentReturnPage'))
 const ResetPasswordPage   = lazy(() => import('./pages/ResetPasswordPage'))
+const SponsorPage         = lazy(() => import('./pages/sponsoring/SponsorPage'))
+const SponsorFighterPage  = lazy(() => import('./pages/sponsoring/FighterPage'))
+const SponsorMinePage     = lazy(() => import('./pages/sponsoring/MinePage'))
+const SponsorDealPage     = lazy(() => import('./pages/sponsoring/DealPage'))
+const SponsorTermsPage    = lazy(() => import('./pages/sponsoring/TermsPage'))
+const UnsubscribePage     = lazy(() => import('./pages/sponsoring/TermsPage').then(m => ({ default: m.UnsubscribePage })))
 const NotFoundPage        = lazy(() => import('./pages/NotFoundPage'))
 
 const PageLoader = () => (
@@ -54,6 +60,12 @@ function App() {
                 <Route path="/login"       element={<AuthPage mode="login" />} />
                 <Route path="/register"    element={<AuthPage mode="register" />} />
                 <Route path="/reset-password" element={<ResetPasswordPage />} />
+                <Route path="/sponsoring"  element={<SponsorPage />} />
+                <Route path="/sponsoring/vechter/:slug" element={<SponsorFighterPage />} />
+                <Route path="/sponsoring/mijn"          element={<SponsorMinePage />} />
+                <Route path="/sponsoring/deal/:id"      element={<SponsorDealPage />} />
+                <Route path="/sponsoring/voorwaarden"   element={<SponsorTermsPage />} />
+                <Route path="/sponsoring/afmelden"      element={<UnsubscribePage />} />
                 <Route path="*"            element={<NotFoundPage />} />
               </Routes>
             </Suspense>

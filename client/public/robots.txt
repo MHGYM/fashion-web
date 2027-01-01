@@ -7,5 +7,7 @@ Disallow: /cart
 Disallow: /checkout
 Disallow: /betalen/
 Disallow: /bestelling/
+Disallow: /sponsoring/mijn
+Disallow: /sponsoring/deal/
 
 Sitemap: https://fightmarketing.nl/sitemap.xml

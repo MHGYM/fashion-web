@@ -12,6 +12,7 @@ import AdminSchools from './admin/AdminSchools'
 import AdminDrops   from './admin/AdminDrops'
 import AdminCodes   from './admin/AdminCodes'
 import AdminPayouts from './admin/AdminPayouts'
+import AdminSponsoring from './admin/AdminSponsoring'
 import AdminUsers   from './admin/AdminUsers'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -107,6 +108,7 @@ export default function AdminPage() {
             { key:'orders',    icon:<ShoppingBag size={16}/>,     label:'Bestellingen' },
             { key:'schools',   icon:<Shield size={16}/>,          label:'Scholen' },
             { key:'payouts',   icon:<Euro size={16}/>,            label:'Uitbetalingen' },
+            { key:'sponsoring',icon:<Euro size={16}/>,            label:'Sponsoring' },
             { key:'users',     icon:<Users size={16}/>,           label:'Gebruikers' },
             { key:'drops',     icon:<CalendarClock size={16}/>,   label:'Drops' },
             { key:'codes',     icon:<Percent size={16}/>,         label:'Kortingscodes' },
@@ -139,6 +141,7 @@ export default function AdminPage() {
             {tab === 'orders'     && <OrdersTab orders={orders} onStatusChange={async (id,s) => { await api.put(`/orders/admin/${id}/status`,{status:s}); loadAll() }} onRefresh={loadAll}/>}
             {tab === 'schools'    && <AdminSchools/>}
             {tab === 'payouts'    && <AdminPayouts/>}
+            {tab === 'sponsoring' && <AdminSponsoring/>}
             {tab === 'users'      && <AdminUsers/>}
             {tab === 'drops'      && <AdminDrops/>}
             {tab === 'codes'      && <AdminCodes/>}

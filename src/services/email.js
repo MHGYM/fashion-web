@@ -124,4 +124,4 @@ function passwordReset(email, firstName, resetUrl) {
   })
 }
 
-module.exports = { send, orderConfirmation, schoolOrderNotification, dropOpen, passwordReset, configured }
+module.exports = { send, layout, orderConfirmation, schoolOrderNotification, dropOpen, passwordReset, configured }

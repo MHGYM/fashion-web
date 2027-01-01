@@ -59,4 +59,32 @@ async function getPayment(paymentId) {
   return mollieFetch(`/payments/${paymentId}`)
 }
 
-module.exports = { createPayment, getPayment, isLive }
+/** Betaling voor een sponsordeal. Alleen met een echte of test-sleutel. */
+async function createDealPayment({ cents, description, redirectUrl, dealId }) {
+  const body = {
+    amount:   { currency: 'EUR', value: (cents / 100).toFixed(2) },
+    description, redirectUrl,
+    metadata: { deal_id: dealId },
+  }
+  const { BASE_URL } = require('../config')
+  if (BASE_URL && !/localhost|127\.0\.0\.1/.test(BASE_URL)) {
+    body.webhookUrl = `${BASE_URL}/api/sponsoring/webhook`
+  }
+  return mollieFetch('/payments', { method: 'POST', body: JSON.stringify(body) })
+}
+
+/** Stort een betaling volledig terug. `key` voorkomt dubbel terugstorten bij een retry. */
+async function refundPayment({ paymentId, cents, description, key }) {
+  if (paymentId.startsWith('mock_')) return { mock: true }
+  // Mollie onthoudt een idempotency-key maar kort; kijk daarom eerst of het al gebeurd is
+  const existing = await mollieFetch(`/payments/${paymentId}/refunds`)
+  const done = (existing._embedded?.refunds || []).find(r => !['failed', 'canceled'].includes(r.status))
+  if (done) return done
+  return mollieFetch(`/payments/${paymentId}/refunds`, {
+    method: 'POST',
+    headers: { 'Idempotency-Key': key },
+    body: JSON.stringify({ amount: { currency: 'EUR', value: (cents / 100).toFixed(2) }, description }),
+  })
+}
+
+module.exports = { createPayment, getPayment, isLive, createDealPayment, refundPayment }
